@@ -1,68 +1,63 @@
 # Do Exams Show Up in My Body?
-### A personal data study of how exam periods change my movement, listening habits, heart and cycle
 
-**DSA 210 – Introduction to Data Science · Term Project · Elif Yuva**
+DSA 210 Term Project, Fall 2026 | Elif Yuva
 
----
+## Why this project?
 
-## Motivation
+I'm a third-year Industrial Engineering student at Sabancı. Next to my classes, I work part-time as a marketing communications intern, I lead the university's social media team and I handle sponsorships for a student club. So my weeks are already full, and exam weeks make everything even more packed.
 
-As an Industrial Engineering student who also works and leads student teams, exam weeks feel like a completely different mode of life. But do they actually change how I live, or does it only feel that way?
+I always had the feeling that I become a different person during exam periods, but I never checked if this is actually true. Then I realized my phone has been recording my steps and headphone use every day, and my calendar has all my exam dates. So I decided to use my own data to find out what really changes in my daily life when exams come.
 
-Instead of asking myself, I ask my phone and my watch. Apple Health has silently recorded my daily movement, headphone use, heart and cycle for over a year, and my calendar knows exactly when every exam and quiz was. This project brings the two together.
+Some things I expected (like moving less) turned out to be wrong, and some things I didn't expect turned out to be very clear. That's what this project is about.
 
 ## Data
 
-| Source | Used for |
+All data is my own.
+
+| Source | What I used |
 |---|---|
-| iPhone (Apple Health) – every day, Sep 2025 – Dec 2026 | Steps, walking distance, flights climbed, headphone listening time and volume |
-| Apple Watch (Apple Health) – regularly worn Sep 2025 – Jan 2026 | Resting heart rate, heart rate variability (HRV) |
-| Cycle tracking (Apple Health) | Menstrual cycle length |
-| My Apple Calendar | Dates of every exam, quiz and deadline |
-| Sabancı University academic calendar | Semester, holiday and final periods |
+| iPhone, Apple Health (every day, Sep 2025 to Dec 2026) | steps, walking distance, flights climbed, headphone listening time |
+| Apple Watch, Apple Health (worn regularly only Sep 2025 to Jan 2026) | resting heart rate, heart rate variability (HRV) |
+| Cycle tracking, Apple Health | cycle length |
+| My Apple Calendar | dates of my exams and quizzes |
+| Sabancı academic calendar | term start dates, final exam periods |
 
-All raw data stays on my computer; only anonymized daily tables are shared. See [`data/README.md`](data/README.md).
+Raw data stays on my computer. Only anonymized daily tables are in this repo, see [data/README.md](data/README.md).
 
-## Research Questions & Hypotheses
+Terms are named like the university does: "Fall 2025" means Sep 2025 to Jan 2026 (its finals are in January 2026).
 
-1. **Movement:** Do I move less during exam weeks?
-   *H1: Mean daily steps in exam weeks are lower than in non-exam weeks.*
-2. **Before vs. after:** Is my behaviour different in the days before an exam compared to the days after?
-   *H2: Activity in the 3 days before an exam differs from the 3 days after.*
-3. **Rhythm of the year:** Are semester, holiday and summer periods different?
-   *H3: Mean daily activity differs between semester, exam, holiday and summer periods.*
-4. **Escape into headphones:** Do I listen to more (or louder) audio when exams are close?
-   *H4: Daily headphone listening time is higher in exam weeks.*
-5. **Stress physiology (Fall 2025, Apple Watch):** Does my body show stress before exams?
-   *H5: Resting heart rate is higher and HRV is lower in the days before an exam.*
-6. **Cycle:** Does a dense exam period shift my cycle?
-   *H6: Cycles following weeks with more exams deviate more from my typical cycle length (exploratory).*
+## Hypotheses
+
+- **H1:** I walk less in exam periods (exam today or in the next 3 days).
+- **H2:** The 3 days before an exam are different from the 3 days after.
+- **H3:** My activity is different between terms and breaks.
+- **H4:** I use headphones more in exam periods.
+- **H5:** My resting heart rate goes up and HRV goes down before exams (Apple Watch days only).
+- **H6:** My cycle length changes when there are more exams during that cycle.
 
 ## Methods
 
-- Parsing the Apple Health XML export and calendar `.ics` file into daily tables (`src/`)
-- Exploratory data analysis: time series, weekly heatmaps, distributions
-- Hypothesis testing: two-sample t-tests / Mann–Whitney U, ANOVA / Kruskal–Wallis, correlation
-- Honest limitations: one person, observational data, irregular Apple Watch use
-
-## Project Structure
-
-```
-├── data/
-│   ├── README.md        # data sources & privacy
-│   └── processed/       # anonymized daily tables
-├── src/                 # parsing scripts
-├── notebooks/           # EDA & hypothesis tests
-└── figures/             # charts used in this README
-```
+- `src/parse_health.py` and `src/parse_calendar.py` read the Apple Health export and my calendar file
+- `src/build_dataset.py` makes one row per day and adds exam features (days to next exam, exam window, etc.)
+- `src/analysis.py` makes the plots and runs the tests (Welch t-test, Mann-Whitney U, Kruskal-Wallis, Spearman)
 
 ## Results
 
-*Coming soon: EDA and hypothesis test results will be added here.*
+Work in progress. First test results are in [results/results.md](results/results.md).
 
 ## Limitations
 
-- **n = 1:** findings describe me, not students in general.
-- **Correlation, not causation:** exam weeks also differ in weather, sleep and workload.
-- **Apple Watch** was not worn every day; heart metrics are analysed only for the period it was worn regularly.
-- **Cycle analysis** has few observations (~25 cycles) and is exploratory.
+- It's only me (n = 1), so the results are about me, not students in general.
+- This is observational data, so I can't say exams *cause* these changes.
+- I didn't wear my Apple Watch every day, so the heart part has less data.
+- Fall 2025 final dates are not in my calendar, I only know they were between 2 and 15 January 2026.
+- I have only about 12 cycles that overlap with my exam data, so H6 is exploratory.
+
+## Repo structure
+
+```
+data/processed/   anonymized daily tables
+src/              scripts
+figures/          plots
+results/          test results
+```
