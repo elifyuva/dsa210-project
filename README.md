@@ -4,7 +4,7 @@ DSA 210 Term Project, Fall 2026 | Elif Yuva
 
 ## Why this project?
 
-I'm a third-year Industrial Engineering student at Sabancı. Next to my classes, I work part-time as a marketing communications intern, I lead the university's social media team and I handle sponsorships for a student club. So my weeks are already full, and exam weeks make everything even more packed.
+I'm a third-year Industrial Engineering student at Sabancı. Next to my classes, I work part-time as a marketing communications intern, I lead the university's social media team. So my weeks are already full, and exam weeks make everything even more packed.
 
 I always had the feeling that I become a different person during exam periods, but I never checked if this is actually true. Then I realized my phone has been recording my steps and headphone use every day, and my calendar has all my exam dates. So I decided to use my own data to find out what really changes in my daily life when exams come.
 
