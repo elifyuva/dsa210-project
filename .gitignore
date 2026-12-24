@@ -1,0 +1,12 @@
+# Raw personal data never leaves my computer
+data/raw/
+data/private/
+*.xml
+*.ics
+*.zip
+*.gpx
+
+# System / tooling
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
